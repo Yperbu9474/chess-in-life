@@ -48,10 +48,19 @@ class Context(
   lazy val mobileApiVersion = lila.security.Mobile.Api.requestVersion(req)
   lazy val blind = req.cookies.get(lila.web.WebConfig.blindCookie.name).exists(_.value.nonEmpty)
   def isMobileApi = mobileApiVersion.isDefined
-  def kid = KidMode(HTTPRequest.isKid(req) || loginContext.user.exists(_.kid.yes))
+  // Chess in Life pilot: default the entire web app to Kid Mode.
+  //
+  // Lichess already gates many community/adult surfaces behind `ctx.kid.no`
+  // (public chats, forums, blogs, streamers, coaches, private messages, image
+  // uploads, etc.). For the first Chess in Life web pilot, every visitor is
+  // treated as a child-safe user unless/until we add an explicit parent/teacher
+  // administration surface.
+  def kid = KidMode(true)
   def withLang(l: Lang) = new Context(req, l, loginContext, pref)
   def updatePref(f: Update[Pref]) = new Context(req, lang, loginContext, f(pref))
-  def canVoiceChat = kid.no && me.exists(!_.marks.troll)
+  // No voice chat in Chess in Life. This is intentionally disabled globally
+  // for the child-safe pilot, including adults/teachers.
+  def canVoiceChat = false
   lazy val translate = Translate(lila.i18n.Translator, lang)
 
 object Context:

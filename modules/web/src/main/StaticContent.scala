@@ -21,34 +21,19 @@ Allow: /game/export/gif/thumbnail/
 
   def manifest(net: NetConfig) =
     Json.obj(
-      "name" -> net.domain,
-      "short_name" -> "Lichess",
+      "name" -> "Chess in Life",
+      "short_name" -> "Chess in Life",
       "start_url" -> "/",
       "display" -> "standalone",
-      "background_color" -> "#161512",
-      "theme_color" -> "#161512",
-      "description" -> "The (really) free, no-ads, open source chess server.",
+      "background_color" -> "#0f2a44",
+      "theme_color" -> "#0f2a44",
+      "description" -> "Kid-friendly chess, wisdom, and character learning.",
       "icons" -> List(32, 64, 128, 192, 256, 512, 1024).map: size =>
         Json.obj(
           "src" -> s"//${net.assetDomain}/assets/logo/lichess-favicon-$size.png",
           "sizes" -> s"${size}x$size",
           "type" -> "image/png"
-        ),
-      "related_applications" -> Json.arr(
-        Json.obj(
-          "platform" -> "play",
-          "url" -> mobileAndroidUrl,
-          "id" -> mobileAndroidId
-        ),
-        Json.obj(
-          "platform" -> "itunes",
-          "url" -> mobileIosUrl
-        ),
-        Json.obj(
-          "platform" -> "ios",
-          "url" -> mobileIosUrl
         )
-      )
     )
 
   val mobileAndroidId = "org.lichess.mobileV2"
@@ -80,8 +65,8 @@ Allow: /game/export/gif/thumbnail/
     "AT" -> "at"
   )
   def swagUrl(countryCode: Option[String]) =
-    val tld = swagStoreTlds.getOrElse(~countryCode, "net")
-    s"https://lichess.myspreadshop.$tld/"
+    val _ = countryCode
+    "/"
 
   val variantsJson =
     JsArray(chess.variant.Variant.list.all.map { v =>

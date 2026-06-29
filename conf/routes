@@ -955,6 +955,10 @@ GET   /terms-of-service                controllers.Cms.tos
 GET   /$key<privacy|thanks|about|ads|changelog> controllers.Cms.menuPage(key: CmsPageKey)
 GET   /contact                         controllers.Main.contact
 GET   /faq                             controllers.Main.faq
+GET   /parents                         controllers.Main.parents
+GET   /teachers                        controllers.Main.teachers
+GET   /clubs                           controllers.Main.clubs
+GET   /character                       controllers.Main.character
 GET   /source                          controllers.Cms.source
 GET   /qa/:id/:slug                    controllers.Main.legacyQaQuestion(id: Int, slug)
 GET   /page/:key                       controllers.Cms.lonePage(key: CmsPageKey)

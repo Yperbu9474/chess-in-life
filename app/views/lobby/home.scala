@@ -1,154 +1,105 @@
 package views.lobby
 
-import play.api.libs.json.Json
-
 import lila.app.UiEnv.{ *, given }
 import lila.app.mashup.Preload.Homepage
-import lila.core.perf.UserWithPerfs
 
 object home:
 
-  def apply(homepage: Homepage)(using ctx: Context) =
-    import homepage.*
+  def apply(@annotation.nowarn homepage: Homepage)(using ctx: Context) =
     Page("")
-      .copy(fullTitle = s"$siteName • ${trans.site.freeOnlineChess.txt()}".some)
+      .copy(fullTitle = s"$siteName • Chess, wisdom, and character for kids".some)
       .i18n(_.variant)
-      .js(
-        PageModule(
-          "lobby",
-          Json
-            .obj(
-              "data" -> data,
-              "showRatings" -> ctx.pref.showRatings
-            )
-            .add("hasUnreadLichessMessage", hasUnreadLichessMessage)
-            .add("bots", Granter.opt(_.Beta))
-            .add("playban", playban.map(lila.playban.TempBan.lobbyJson))
-        )
-      )
       .css("lobby")
       .graph(
         OpenGraph(
-          image = staticAssetUrl("logo/lichess-tile-wide.png").some,
-          title = "The best free, adless Chess server",
+          image = none,
+          title = "Chess in Life",
           url = netBaseUrl.into(Url),
-          description = trans.site.siteDescription.txt()
+          description = "A kid-friendly chess learning platform that connects chess skills with wisdom and character."
         )
       )
       .hrefLangs(lila.ui.LangPath("/")):
-        given Option[UserWithPerfs] = homepage.me
-        main(
-          cls := List(
-            "lobby" -> true,
-            "lobby-nope" -> (playban.isDefined || currentGame.isDefined || homepage.hasUnreadLichessMessage)
-          )
-        )(
-          div(cls := "lobby__side")(
-            ctx.blind.option(h2(trans.nvui.featuredEvents())),
-            ctx.kid.no.option(views.streamer.bits.liveStreams(streams)),
-            div(cls := "lobby__spotlights"):
-              val eventTags = events.map(bits.spotlight)
-              val relayTags = views.relay.ui.spotlight(relays)
-              frag(
-                eventTags,
-                relayTags,
-                ctx.noBot.option {
-                  val nbManual = eventTags.size + relayTags.size
-                  val simulBBB = simuls.find(isFeaturable(_) && nbManual < 4)
-                  val nbForced = nbManual + simulBBB.size.toInt
-                  val tourBBBs = if nbForced > 3 then 0 else if nbForced == 3 then 1 else 3 - nbForced
-                  frag(
-                    lila.tournament.Spotlight.select(tours, tourBBBs).map {
-                      views.tournament.list.homepageSpotlight(_)
-                    },
-                    swiss.ifTrue(nbForced < 3).map(views.swiss.ui.homepageSpotlight),
-                    simulBBB.map(views.simul.ui.homepageSpotlight)
-                  )
-                }
-              )
-            ,
-            classes.nonEmpty.option:
-              div(cls := "lobby__classes"):
-                classes.map: clas =>
-                  a(href := routes.Clas.show(clas.id), dataIcon := Icon.Group)(clas.name)
-            ,
-            if ctx.isAuth then
-              div(cls := "lobby__timeline")(
-                ctx.blind.option(h2(trans.site.timeline())),
-                views.timeline.entries(userTimeline),
-                userTimeline.nonEmpty.option:
-                  a(cls := "more", href := routes.Timeline.home)(trans.site.more(), " »")
-              )
-            else
-              div(cls := "about-side")(
-                ctx.blind.option(h2(trans.site.about())),
-                trans.site.xIsAFreeYLibreOpenSourceChessServer(
-                  "Lichess",
-                  a(cls := "blue", href := routes.Plan.features)(trans.site.really.txt())
-                ),
-                " ",
-                a(href := "/about")(trans.site.aboutX("Lichess"), "...")
-              )
-          ),
-          currentGame
-            .map(bits.currentGameInfo)
-            .orElse:
-              hasUnreadLichessMessage.option(bits.showUnreadLichessMessage)
-            .orElse:
-              playban.map(bits.playbanInfo)
-            .getOrElse:
-              if ctx.blind then blindLobby(blindGames) else bits.lobbyApp
-          ,
-          div(cls := "lobby__table")(
-            div(cls := "lobby__start")(
-              button(cls := "button button-metal lobby__start__button lobby__start__button--hook")(
-                trans.site.createLobbyGame()
+        main(cls := "cil-home")(
+          st.section(cls := "cil-hero")(
+            div(cls := "cil-hero__copy")(
+              div(cls := "cil-kicker")("A safe chess journey for children everywhere"),
+              h1("Learn chess. Grow in wisdom. Practice character."),
+              p(
+                "Chess in Life helps kids build chess skill and real-life character through lessons inspired by Proverbs."
               ),
-              button(cls := "button button-metal lobby__start__button lobby__start__button--friend")(
-                trans.site.challengeAFriend()
+              div(cls := "cil-actions")(
+                a(cls := "button button-metal cil-primary", href := routes.Learn.index)("Start a lesson"),
+                a(cls := "button cil-secondary", href := routes.Main.parents)("For parents"),
+                a(cls := "button cil-secondary", href := routes.Main.teachers)("For teachers")
               ),
-              button(cls := "button button-metal lobby__start__button lobby__start__button--ai")(
-                trans.site.playAgainstComputer()
-              )
-            )
-          ),
-          div(cls := "lobby__tv"):
-            featured.map: g =>
-              views.game.mini(Pov.naturalOrientation(g), tv = true)
-          ,
-          div(cls := "lobby__support")(
-            a(href := routes.Plan.index())(
-              iconTag(patronIconChar),
-              span(cls := "lobby__support__text")(
-                strong(trans.patron.donate()),
-                span(trans.patron.becomePatron())
-              )
+              div(cls := "cil-safety-pill")("Kid-safe pilot: no public chat, no voice chat, no forums, no private child messaging")
             ),
-            a(href := "/swag")(
-              iconTag(Icon.Tshirt),
-              span(cls := "lobby__support__text")(
-                strong("Swag Store"),
-                span(trans.site.playChessInStyle())
+            div(cls := "cil-board-card", aria.label := "Chess in Life board illustration")(
+              div(cls := "cil-board"):
+                (0 until 64).map: i =>
+                  val piece = i match
+                    case 3  => "♛"
+                    case 4  => "♚"
+                    case 11 => "♟"
+                    case 12 => "♟"
+                    case 27 => "♞"
+                    case 36 => "♙"
+                    case 44 => "♙"
+                    case 52 => "♔"
+                    case 59 => "♕"
+                    case _  => ""
+                  span(cls := List("cil-square" -> true, "cil-square--dark" -> ((i + i / 8) % 2 == 1)))(piece)
+              ,
+              div(cls := "cil-board-card__lesson")(
+                strong("Today’s character move"),
+                span("Pause. Think. Choose wisdom.")
               )
             )
           ),
-          puzzle.map: p =>
-            views.puzzle.bits.dailyLink(p)(cls := "lobby__puzzle"),
-          views.ublog.ui.homeCarousel(ublogPosts),
-          div(cls := "lobby__feed"):
-            views.feed.lobbyUpdates(lastUpdates)
-          ,
-          ctx.noBot.option(bits.underboards(tours, simuls)),
-          div(cls := "lobby__about")(
-            ctx.blind.option(h2(trans.site.about())),
-            a(href := "/about")(trans.site.aboutX("Lichess")),
-            a(href := "/faq")(trans.faq.faqAbbreviation()),
+          st.section(cls := "cil-path")(
+            div(cls := "cil-path-card")(
+              iconTag(Icon.Book),
+              h2("Chess lessons"),
+              p("Basics, tactics, puzzles, practice games, and guided improvement.")
+            ),
+            div(cls := "cil-path-card")(
+              iconTag(Icon.Heart),
+              h2("Character traits"),
+              p("Wisdom, patience, humility, diligence, honesty, courage, and self-control.")
+            ),
+            div(cls := "cil-path-card")(
+              iconTag(Icon.GraduateCap),
+              h2("Classrooms"),
+              p("Teacher-managed student accounts, assignments, and progress reports.")
+            ),
+            div(cls := "cil-path-card")(
+              iconTag(Icon.Group),
+              h2("Clubs"),
+              p("Supervised clubs for schools, churches, homeschool groups, and youth programs.")
+            )
+          ),
+          st.section(cls := "cil-panel-grid")(
+            div(cls := "cil-panel cil-panel--gold")(
+              h2("For parents"),
+              p("Consent, safety, child accounts, lesson visibility, and progress tracking."),
+              a(href := routes.Main.parents)("Parent overview →")
+            ),
+            div(cls := "cil-panel cil-panel--green")(
+              h2("For teachers"),
+              p("Create classes, guide learners, assign practice, and watch growth."),
+              a(href := routes.Clas.index)("Open classes →")
+            ),
+            div(cls := "cil-panel cil-panel--blue")(
+              h2("Chess + Proverbs"),
+              p("Each learning path connects a chess decision with a real-life character habit."),
+              a(href := routes.Main.character)("See character path →")
+            )
+          ),
+          st.section(cls := "cil-footer-links")(
+            a(href := "/about")("About Chess in Life"),
+            a(href := routes.Main.clubs)("Clubs"),
+            a(href := routes.Main.character)("Character path"),
             a(href := "/contact")(trans.contact.contact()),
-            a(href := "/app")(trans.site.mobileApp()),
-            a(href := routes.Cms.tos)(trans.site.termsOfService()),
-            a(href := "/privacy")(trans.site.privacy()),
-            a(href := "/source")(trans.site.sourceCode()),
-            a(href := "/ads")("Ads"),
-            views.bits.connectLinks
+            a(href := "/source")(trans.site.sourceCode())
           )
         )

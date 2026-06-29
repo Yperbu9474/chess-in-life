@@ -393,8 +393,10 @@ final class Ublog(env: Env) extends LilaController(env):
 
   private def isBlogVisible(user: UserModel, blog: UblogBlog) = user.enabled.yes && blog.visible
 
-  private def NotForKidsUnlessOfficial(username: UserStr)(f: => Fu[Result])(using Context): Fu[Result] =
-    if username.is(UserId.lichess) then f else NotForKids(f)
+  private def NotForKidsUnlessOfficial(@annotation.nowarn username: UserStr)(f: => Fu[Result])(using
+      Context
+  ): Fu[Result] =
+    NotForKids(f)
 
   private def canViewBlogOf(user: UserModel, blog: UblogBlog)(using ctx: Context) =
     ctx.is(user) || isGrantedOpt(_.ModerateBlog) || isBlogVisible(user, blog)

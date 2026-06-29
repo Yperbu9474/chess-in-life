@@ -12,15 +12,17 @@ final class Coach(env: Env) extends LilaController(env):
   import env.coach.api
 
   def homeLang =
-    LangPage(routes.Learn.index)(searchResults("all", CoachPager.Order.Login.key, allFlags, 1))
+    LangPage(routes.Learn.index)(NotForKids(searchResults("all", CoachPager.Order.Login.key, allFlags, 1)))
 
   def all(page: Int) = Open:
-    searchResults("all", CoachPager.Order.Login.key, allFlags, page)
+    NotForKids:
+      searchResults("all", CoachPager.Order.Login.key, allFlags, page)
 
   def search(l: String, o: String, c: FlagCode, page: Int) = Auth { _ ?=> me ?=>
-    val cost = if c == allFlags then 1 else 3
-    limit.coachSearch(me, rateLimited, cost = cost):
-      searchResults(l, o, c, page)
+    NotForKids:
+      val cost = if c == allFlags then 1 else 3
+      limit.coachSearch(me, rateLimited, cost = cost):
+        searchResults(l, o, c, page)
   }
 
   private def searchResults(l: String, o: String, c: FlagCode, page: Int)(using Context) =
@@ -35,14 +37,15 @@ final class Coach(env: Env) extends LilaController(env):
     yield Ok(page)
 
   def show(username: UserStr) = Open:
-    Found(api.find(username)): c =>
-      WithVisibleCoach(c):
-        for
-          stu <- env.study.api.publicByIds(c.coach.profile.studyIds)
-          studies <- env.study.pager.withChaptersAndLiking(4)(stu)
-          posts <- env.ublog.api.latestPosts(lila.ublog.UblogBlog.Id.User(c.user.id), 4)
-          page <- renderPage(views.coach.show(c, studies, posts))
-        yield Ok(page)
+    NotForKids:
+      Found(api.find(username)): c =>
+        WithVisibleCoach(c):
+          for
+            stu <- env.study.api.publicByIds(c.coach.profile.studyIds)
+            studies <- env.study.pager.withChaptersAndLiking(4)(stu)
+            posts <- env.ublog.api.latestPosts(lila.ublog.UblogBlog.Id.User(c.user.id), 4)
+            page <- renderPage(views.coach.show(c, studies, posts))
+          yield Ok(page)
 
   private def WithVisibleCoach(c: CoachModel.WithUser)(f: Fu[Result])(using ctx: Context) =
     if c.isListed || ctx.me.exists(_.is(c.coach)) || isGrantedOpt(_.Admin) then f

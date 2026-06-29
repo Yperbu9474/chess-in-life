@@ -103,7 +103,9 @@ case class Pref(
   def agree = copy(agreement = Agreement.current)
 
   def hasKeyboardMove = keyboardMove == KeyboardMove.YES
-  def hasVoice = voice.has(Voice.YES)
+  // Chess in Life pilot: no microphone-based voice input.
+  // This disables voice move recognition in addition to server-side voice chat.
+  def hasVoice = false
   def hasSpeech = soundSet == SoundSet.speech.toString
 
   def isUsingAltSocket = usingAltSocket.has(true)

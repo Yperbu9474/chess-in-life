@@ -18,6 +18,17 @@ details.
 
 See the LICENSE file for a copy of the _GNU Affero General Public License_.
 
+## Chess in Life fork notice
+
+This repository contains Chess in Life modifications to lila. Unless explicitly
+stated otherwise, software code changes remain licensed under the GNU Affero
+General Public License v3 or later.
+
+Original Chess in Life names, logos, curriculum text, Proverbs-based lesson
+copy, badges, and branding materials are subject to the additional terms in
+`LICENSE-CHESS-IN-LIFE.md`. Those terms do not remove or reduce any rights
+required by AGPLv3 for AGPL-covered software files.
+
 ## Exceptions (free)
 
 <!-- prettier-ignore -->

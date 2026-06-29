@@ -7,6 +7,7 @@ import lila.common.Json.given
 import lila.core.id.{ GameFullId, ImageId }
 import lila.web.{ StaticContent, WebForms }
 import scalalib.model.Language
+import scalatags.Text.all.stringFrag
 
 final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
 
@@ -84,6 +85,42 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
   def faq = Open:
     pageHit
     Ok.page(views.site.page.faq)
+
+  def parents = Open:
+    pageHit
+    Ok.page:
+      views.site.message("Chess in Life for Parents"):
+        stringFrag(
+          "Create safe child accounts, review progress, manage consent, and follow character lessons. " +
+            "Parent dashboards are being built for the pilot; for now, all users are protected by kid-safe mode."
+        )
+
+  def teachers = Open:
+    pageHit
+    Ok.page:
+      views.site.message("Chess in Life for Teachers"):
+        stringFrag(
+          "Teachers can use Classes to create student accounts, assign chess practice, and review progress. " +
+            "Next pilot work adds Proverbs-based lesson assignment and classroom reports."
+        )
+
+  def clubs = Open:
+    pageHit
+    Ok.page:
+      views.site.message("Chess in Life Clubs"):
+        stringFrag(
+          "Clubs are supervised groups for schools, churches, homeschool communities, and youth programs. " +
+            "Public chat and forums are disabled in this child-safe pilot."
+        )
+
+  def character = Open:
+    pageHit
+    Ok.page:
+      views.site.message("Chess + Character"):
+        stringFrag(
+          "Chess in Life connects chess habits with character traits: wisdom, patience, humility, diligence, " +
+            "self-control, courage, honesty, respect, and perseverance."
+        )
 
   def temporarilyDisabled(@annotation.nowarn path: String) = Open:
     pageHit

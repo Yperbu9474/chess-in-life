@@ -23,35 +23,37 @@ final class Plan(env: Env) extends LilaController(env):
   import lila.plan.logger
 
   def index(page: Int = 1) = Open:
-    pageHit
-    Reasonable(page):
-      if HTTPRequest.isXhr(req) then
-        Ok.snipAsync:
-          env.plan.api.paginator(page).map(views.plan.topPatrons)
-      else
-        ctx.me.foldUse(indexAnon): me ?=>
-          import lila.plan.PlanApi.SyncResult.*
-          env.plan.api
-            .sync(me)
-            .flatMap:
-              case ReloadUser => Redirect(routes.Plan.index())
-              case Synced(Some(patron), None, None) =>
-                env.user.repo.email(me).flatMap { email =>
-                  renderIndex(email, patron.some)
-                }
-              case Synced(Some(patron), Some(stripeCus), _) => indexStripePatron(patron, stripeCus)
-              case Synced(Some(_), _, Some(payPalSub)) => indexPayPalPatron(payPalSub)
-              case _ => indexFreeUser
+    NotForKids:
+      pageHit
+      Reasonable(page):
+        if HTTPRequest.isXhr(req) then
+          Ok.snipAsync:
+            env.plan.api.paginator(page).map(views.plan.topPatrons)
+        else
+          ctx.me.foldUse(indexAnon): me ?=>
+            import lila.plan.PlanApi.SyncResult.*
+            env.plan.api
+              .sync(me)
+              .flatMap:
+                case ReloadUser => Redirect(routes.Plan.index())
+                case Synced(Some(patron), None, None) =>
+                  env.user.repo.email(me).flatMap { email =>
+                    renderIndex(email, patron.some)
+                  }
+                case Synced(Some(patron), Some(stripeCus), _) => indexStripePatron(patron, stripeCus)
+                case Synced(Some(_), _, Some(payPalSub)) => indexPayPalPatron(payPalSub)
+                case _ => indexFreeUser
 
   def list = Open:
-    ctx.me.foldUse(Redirect(routes.Plan.index()).toFuccess): me ?=>
-      import lila.plan.PlanApi.SyncResult.*
-      env.plan.api
-        .sync(me)
-        .flatMap:
-          case ReloadUser => Redirect(routes.Plan.list)
-          case Synced(Some(_), _, _) => indexFreeUser
-          case _ => Redirect(routes.Plan.index())
+    NotForKids:
+      ctx.me.foldUse(Redirect(routes.Plan.index()).toFuccess): me ?=>
+        import lila.plan.PlanApi.SyncResult.*
+        env.plan.api
+          .sync(me)
+          .flatMap:
+            case ReloadUser => Redirect(routes.Plan.list)
+            case Synced(Some(_), _, _) => indexFreeUser
+            case _ => Redirect(routes.Plan.index())
 
   private def indexAnon(using Context) = renderIndex(email = none, patron = none)
 
@@ -105,8 +107,9 @@ final class Plan(env: Env) extends LilaController(env):
         _.withHeaders(crossOriginPolicy.unsafe*)
 
   def features = Open:
-    pageHit
-    Ok.page(views.planPages.features)
+    NotForKids:
+      pageHit
+      Ok.page(views.planPages.features)
 
   def switch = AuthBody { ctx ?=> me ?=>
     for

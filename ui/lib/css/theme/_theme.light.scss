@@ -8,19 +8,19 @@
   @return mix(#fff, $color, $weight);
 }
 
-$c-bg: hsl(0, 0%, 100%); // $c-bg-high
-$c-bg-page: hsl(37, 10%, 92%);
-$c-bg-low: hsl(0, 0%, 89%);
-$c-bg-mid: hsl(37, 7%, 97%);
-$c-bg-zebra: hsl(37, 12%, 96.5%);
-$c-bg-zebra2: hsl(37, 12%, 92%);
+$c-bg: hsl(45, 100%, 99%); // warm, classroom-friendly paper
+$c-bg-page: hsl(44, 67%, 93%);
+$c-bg-low: hsl(45, 36%, 88%);
+$c-bg-mid: hsl(44, 76%, 97%);
+$c-bg-zebra: hsl(44, 75%, 96%);
+$c-bg-zebra2: hsl(44, 48%, 91%);
 $c-bg-popup: hsl(0, 0%, 100%);
 $c-bg-opaque: hsl(0, 0%, 100%);
-$c-body-gradient: hsl(37, 12%, 84%);
+$c-body-gradient: hsl(198, 63%, 88%);
 $c-font: hsl(0, 0%, 30%);
 $c-font-dim: hsl(0, 0%, 47%);
-$c-primary: hsl(209, 77%, 46%);
-$c-brag: hsl(37, 74%, 48%);
+$c-primary: hsl(207, 70%, 42%);
+$c-brag: hsl(42, 92%, 45%);
 $c-shade: hsl(0, 0%, 84%);
 $c-inaccuracy: hsl(202, 78%, 40%);
 $c-mistake: hsl(41, 100%, 35%);

@@ -17,8 +17,8 @@ final class TopNav(helpers: Helpers):
         linkTitle(
           "/",
           frag(
-            span(cls := "play")(trans.site.play()),
-            span(cls := "home")("lichess.org")
+            span(cls := "play")("Play"),
+            span(cls := "home")("Chess in Life")
           )
         ),
         div(role := "group")(
@@ -26,9 +26,9 @@ final class TopNav(helpers: Helpers):
           else a(href := "/?any#friend")(trans.site.challengeAFriend()),
           Option.when(ctx.noBot):
             frag(
-              a(href := langHref(routes.Tournament.home))(trans.arena.arenaTournaments()),
-              a(href := langHref(routes.Swiss.home))(trans.swiss.swissTournaments()),
-              a(href := langHref(routes.Simul.home))(trans.site.simultaneousExhibitions()),
+              a(href := langHref(routes.Tournament.home))("Practice arenas"),
+              a(href := langHref(routes.Swiss.home))("Class tournaments"),
+              a(href := langHref(routes.Simul.home))("Coach simuls"),
               hasDgt.option(a(href := routes.DgtCtrl.index)(trans.dgt.dgtBoard())),
               (ctx.kid.no && !ctx.me.exists(_.isPatron)).option:
                 a(cls := "community-patron mobile-only", href := routes.Plan.index())(trans.patron.donate())
@@ -50,17 +50,17 @@ final class TopNav(helpers: Helpers):
         )
       ,
       st.section(
-        linkTitle(routes.Learn.index.url, trans.site.learnMenu()),
+        linkTitle(routes.Learn.index.url, "Learn"),
         div(role := "group")(
           Option.when(ctx.noBot):
             frag(
               a(href := langHref(routes.Learn.index))(trans.site.chessBasics()),
               a(href := routes.Practice.index)(trans.site.practice()),
-              a(href := langHref(routes.Coordinate.home))(trans.coordinates.coordinates())
+              a(href := langHref(routes.Coordinate.home))(trans.coordinates.coordinates()),
+              a(href := routes.Main.character)("Chess + Character")
             )
           ,
           a(href := langHref(routes.Study.allDefault()))(trans.site.studyMenu()),
-          ctx.kid.no.option(a(href := langHref(routes.Coach.all(1)))(trans.site.coaches())),
           seesClassMenu.option(a(href := routes.Clas.index)(trans.clas.lichessClasses()))
         )
       ),
@@ -69,8 +69,8 @@ final class TopNav(helpers: Helpers):
         frag(
           linkTitle(broadcastUrl, trans.site.watch()),
           div(role := "group")(
-            a(href := routes.RelayTour.index())(trans.broadcast.broadcasts()),
-            a(href := langHref(routes.Tv.index))("Lichess TV"),
+            a(href := routes.RelayTour.index())("Chess broadcasts"),
+            a(href := langHref(routes.Tv.index))("Chess TV"),
             a(href := routes.Tv.games)(trans.site.currentGames()),
             (ctx.kid.no && ctx.noBot).option(a(href := routes.Streamer.index())(trans.site.streamersMenu())),
             ctx.noBot.option(a(href := langHref(routes.Video.index))(trans.site.videoLibrary()))
@@ -78,11 +78,15 @@ final class TopNav(helpers: Helpers):
         )
       ,
       st.section(
-        linkTitle(routes.User.list.url, trans.site.community()),
+        linkTitle(routes.User.list.url, "Classroom"),
         div(role := "group")(
-          a(href := routes.User.list)(trans.site.players()),
-          ctx.me.map(me => a(href := routes.Relation.following(me.username))(trans.site.friends())),
-          a(href := routes.Team.home())(trans.team.teams()),
+          a(href := routes.User.list)("Learners"),
+          a(href := routes.Main.parents)("Parents"),
+          a(href := routes.Main.teachers)("Teachers"),
+          a(href := routes.Main.clubs)("Clubs"),
+          a(href := routes.Clas.index)("Classes"),
+          ctx.me.filter(_ => ctx.kid.no).map(me => a(href := routes.Relation.following(me.username))(trans.site.friends())),
+          a(href := routes.Team.home())("Clubs"),
           ctx.kid.no.option(a(href := routes.ForumCateg.index)(trans.site.forum())),
           ctx.kid.no.option(a(href := langHref(routes.Ublog.communityAll()))(trans.site.blog())),
           (ctx.kid.no && ctx.me.exists(_.isPatron))

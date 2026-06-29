@@ -1,4 +1,30 @@
-# [lichess.org](https://lichess.org)
+# Chess in Life
+
+Chess in Life is a child-safe chess and character-development pilot based on
+the open-source Lichess/lila web application.
+
+The goal is to teach chess while also teaching wisdom, patience, humility,
+diligence, honesty, courage, self-control, and other character traits connected
+to Proverbs.
+
+## Fork and license notice
+
+This project is a modified fork of [lichess-org/lila](https://github.com/lichess-org/lila).
+The inherited lila code and Chess in Life software modifications remain licensed
+under the GNU Affero General Public License v3 or later. See `LICENSE`,
+`COPYING.md`, and `NOTICE.md`.
+
+Original Chess in Life names, logos, curriculum copy, Proverbs-based lesson
+content, badges, and branding materials are covered by
+`LICENSE-CHESS-IN-LIFE.md`.
+
+This project is not official Lichess and is not endorsed by Lichess.
+
+---
+
+# Upstream lila / lichess.org
+
+Original upstream project: [lichess.org](https://lichess.org)
 
 [![Crowdin](https://d322cqt584bo4o.cloudfront.net/lichess/localized.svg)](https://crowdin.com/project/lichess)
 [![Mastodon](https://img.shields.io/mastodon/follow/109298525492334687?domain=mastodon.online)](https://mastodon.online/@lichess)

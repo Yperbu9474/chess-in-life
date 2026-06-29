@@ -9,26 +9,26 @@
   @return mix(#000, $color, $weight);
 }
 
-$site-hue: 37;
+$site-hue: 210;
 
 // top level $c-variables must be valid css format (rgba, hsla, hex) to be mixable by ui/build
 
-$c-bg: hsl(37, 7%, 14%); // $c-bg-high
-$c-bg-page: hsl(37, 10%, 8%);
-$c-bg-low: hsl(37, 7%, 22%);
-$c-bg-mid: hsl(37, 7%, 16%);
-$c-bg-zebra: hsl(37, 5%, 19%);
-$c-bg-zebra2: hsl(37, 5%, 24%);
-$c-bg-popup: hsl(37, 7%, 22%);
-$c-bg-opaque: hsla(37, 7%, 14%);
-$c-body-gradient: hsl(37, 12%, 16%);
+$c-bg: hsl(210, 43%, 14%); // Chess in Life navy
+$c-bg-page: hsl(210, 48%, 9%);
+$c-bg-low: hsl(210, 36%, 23%);
+$c-bg-mid: hsl(210, 39%, 17%);
+$c-bg-zebra: hsl(210, 30%, 20%);
+$c-bg-zebra2: hsl(210, 28%, 25%);
+$c-bg-popup: hsl(210, 36%, 23%);
+$c-bg-opaque: hsla(210, 43%, 14%);
+$c-body-gradient: hsl(200, 55%, 18%);
 $c-border: hsl(0, 0%, 25%);
 $c-font: hsl(0, 0%, 73%);
 $c-font-dim: hsl(0, 0%, 58%);
-$c-primary: hsl(209, 79%, 56%);
-$c-secondary: hsl(88, 62%, 37%);
+$c-primary: hsl(42, 92%, 58%); // warm wisdom gold
+$c-secondary: hsl(154, 54%, 42%); // growth green
 $c-good: hsl(88, 62%, 37%);
-$c-accent: hsl(22, 100%, 42%);
+$c-accent: hsl(28, 95%, 55%);
 $c-bad: hsl(0, 60%, 50%);
 $c-brag: hsl(37, 74%, 43%);
 $c-clas: rgb(88, 28, 135);
